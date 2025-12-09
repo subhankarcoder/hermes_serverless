@@ -1,0 +1,17 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Resources:
+  MyFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: hermes_tenant_authorizer
+      Description: "Validates JWT tokens from Nile Auth, checks tenant access, and generates IAM policies for API Gateway authorization."
+      Handler: lambda_function.handler
+      Runtime: nodejs22.x
+      CodeUri: ./hermes_tenant_authorizer/
+      MemorySize: 512
+      Timeout: 30
+      Environment:
+        Variables:
+          NILE_AUTH_URL: https://us-west-2.api.thenile.dev
+          NILE_DATABASE_ID: 019a0253-b831-7d08-9f72-7327f164541f
